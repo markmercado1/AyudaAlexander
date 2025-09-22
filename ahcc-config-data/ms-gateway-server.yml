@@ -3,14 +3,15 @@ server:
 
 eureka:
   client:
-    service-url:
+    serviceUrl:
       defaultZone: http://localhost:8761/eureka
+  instance:
     hostname: localhost
-
 
 spring:
   application:
     name: ms-gateway-server
+
   cloud:
     gateway:
       server:
@@ -20,7 +21,14 @@ spring:
               enabled: true
               lower-case-service-id: true
           routes:
+            - id: ms-matricula
+              uri: lb://ms-matricula
+              predicates:
+                - Path=/matriculas/**
             - id: ahcc-cursos
               uri: lb://ahcc-cursos
               predicates:
                 - Path=/Cursos/**
+              # Si tu servicio real no expone /categoria/...:
+              # filters:
+              #   - StripPrefix=1
