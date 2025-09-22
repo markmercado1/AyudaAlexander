@@ -5,9 +5,9 @@ spring:
     name: ahcc-cursos
 
   datasource:
-    url: jdbc:mysql://localhost:3306/ahcc-cursosdb
+    url: jdbc:mysql://localhost:3309/ahcc_cursosdb
     username: root
-    password: 1234567
+    password: 124578369scar@
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
