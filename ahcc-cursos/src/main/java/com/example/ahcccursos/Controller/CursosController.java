@@ -3,6 +3,7 @@ package com.example.ahcccursos.Controller;
 import com.example.ahcccursos.Entity.Cursos;
 import com.example.ahcccursos.Service.CursoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,9 +24,10 @@ public class CursosController {
         return cursoService.buscarPorId(id);
     }
 
-    @PostMapping
-    public Cursos guardar(Cursos cursos) {
-        return cursoService.guardar(cursos);
+    @PostMapping()
+    public ResponseEntity<Cursos> save(@RequestBody Cursos curso){
+        return ResponseEntity.ok(cursoService.guardar(curso));
+
     }
 
     @PutMapping
